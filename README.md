@@ -20,6 +20,26 @@ account, no app store and no build step.
 
 MacDock is free and open source under the [MIT licence](LICENSE).
 
+**New to MacDock? The [complete setup guide](SETUP.md) walks through Node.js,
+pairing, autostart and uninstall, step by step.**
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/dock-dark.png" width="280" alt="MacDock dock in dark theme">
+  <img src="docs/screenshots/dock-light.png" width="280" alt="MacDock dock in light theme">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dock-landscape.png" width="640" alt="MacDock dock in landscape orientation">
+</p>
+
+| Add apps | App actions | Edit the dock | Close all &amp; lock |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/app-browser.png" width="190" alt="Searching for an app to add"> | <img src="docs/screenshots/app-actions.png" width="190" alt="Long-press actions for a running app"> | <img src="docs/screenshots/edit-mode.png" width="190" alt="Editing and reordering dock apps"> | <img src="docs/screenshots/close-all-lock.png" width="190" alt="Close all apps and lock confirmation"> |
+
+Screenshots use an iPhone-sized viewport at 2× resolution.
+
 ## Tech stack
 
 - **Server:** Node.js 20+, [Express](https://expressjs.com) for HTTP and
@@ -405,8 +425,10 @@ public/          HTML, CSS and JavaScript served to the phone
 public/assets/   Bundled icons, styles and the no-build frontend
 scripts/         launchd install/uninstall and icon generator
 data/            Created at runtime: token, layout, devices, icons, logs
+docs/screenshots/  Screenshots used in the README and setup guide
 .env.example     Optional environment overrides
 README.md        This guide
+SETUP.md         Complete step-by-step setup guide
 TESTING.md       Manual test checklist
 LICENSE          MIT licence
 ```
