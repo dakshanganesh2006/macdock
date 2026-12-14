@@ -1,0 +1,9 @@
+node_modules/
+data/
+.DS_Store
+*.log
+
+# Local secrets and per-machine overrides
+.env
+.env.*
+!.env.example

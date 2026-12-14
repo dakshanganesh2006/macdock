@@ -1,0 +1,25 @@
+{
+  "name": "macdock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn your phone into a dock for your Mac over the local network.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "scan": "node server/index.js --scan-only",
+    "check": "node --check server/index.js && node --check server/apps.js && node --check server/auth.js && node --check server/network.js && node --check server/state.js && node --check server/devices.js && node --check server/pages.js && node --check public/assets/app.js && node --check scripts/generate-icons.js",
+    "icons": "node scripts/generate-icons.js",
+    "agent:install": "bash scripts/install-agent.sh",
+    "agent:uninstall": "bash scripts/uninstall-agent.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

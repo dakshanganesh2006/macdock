@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pair MacDock</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Crect x='12' y='30' width='10' height='10' rx='3' fill='%236ea8fe'/%3E%3Crect x='27' y='24' width='10' height='16' rx='3' fill='%23a78bfa'/%3E%3Crect x='42' y='30' width='10' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
+  <style nonce="__NONCE__">
+    :root {
+      --bg: #070910;
+      --bg-2: #101524;
+      --panel: rgba(24, 30, 46, 0.72);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --text: #f4f7ff;
+      --muted: #9aa6bd;
+      --accent: #7aa7ff;
+      --accent-2: #a78bfa;
+      --danger: #ff8f96;
+      --danger-bg: rgba(255, 84, 94, 0.12);
+      --input: rgba(4, 7, 14, 0.55);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #eef2fa;
+        --bg-2: #dfe7f7;
+        --panel: rgba(255, 255, 255, 0.72);
+        --panel-border: rgba(20, 30, 55, 0.1);
+        --text: #111827;
+        --muted: #59657a;
+        --accent: #2563eb;
+        --accent-2: #7c3aed;
+        --danger: #b91c1c;
+        --danger-bg: rgba(220, 38, 38, 0.08);
+        --input: rgba(255, 255, 255, 0.7);
+        color-scheme: light;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 12% 8%, rgba(103, 139, 255, 0.3), transparent 60%),
+        radial-gradient(800px 550px at 92% 16%, rgba(168, 85, 247, 0.22), transparent 62%),
+        radial-gradient(800px 600px at 50% 105%, rgba(52, 211, 153, 0.16), transparent 60%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: min(430px, 100%);
+      padding: 28px 24px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      backdrop-filter: blur(30px) saturate(1.4);
+      -webkit-backdrop-filter: blur(30px) saturate(1.4);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: linear-gradient(145deg, rgba(122, 167, 255, 0.22), rgba(167, 139, 250, 0.18));
+      border: 1px solid var(--panel-border);
+    }
+    .mark i { display: block; width: 6px; border-radius: 3px; background: var(--accent); }
+    .mark i:nth-child(1) { height: 10px; }
+    .mark i:nth-child(2) { height: 18px; background: var(--accent-2); }
+    .mark i:nth-child(3) { height: 10px; background: #34d399; }
+    .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    h1 { margin: 0 0 8px; font-size: 27px; line-height: 1.15; letter-spacing: -0.035em; }
+    .lede { margin: 0 0 22px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .notice {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .notice.error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+    input[type="text"] {
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      border-radius: 15px;
+      border: 1px solid var(--panel-border);
+      background: var(--input);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="text"]:focus {
+      border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    button {
+      width: 100%;
+      height: 54px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 16px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 650;
+      color: #05101f;
+      background: linear-gradient(135deg, #9cc0ff, #b9a5ff);
+      box-shadow: 0 10px 30px rgba(122, 167, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.18s ease;
+    }
+    button:active { transform: scale(0.975); }
+    button:hover { filter: brightness(1.06); }
+    .help {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--panel-border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .help strong { color: var(--text); font-weight: 600; }
+    .help code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text) 8%, transparent);
+    }
+    .qr-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .qr-note svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent); }
+    .tiny { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
+    @media (max-width: 380px) {
+      .card { padding: 22px 18px 20px; border-radius: 26px; }
+      h1 { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">MacDock</span>
+    </div>
+    <h1>Pair this phone</h1>
+    <p class="lede">Your phone becomes a dock for your Mac. Enter the pairing token shown in the terminal running MacDock.</p>
+    __ERROR__
+    <form action="/pair" method="post" autocomplete="off">
+      <label for="token">Pairing token</label>
+      <input id="token" name="token" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Paste or type the token" aria-describedby="tokenHelp" required>
+      <button type="submit">Pair with my Mac</button>
+    </form>
+    <div class="help" id="tokenHelp">
+      <strong>Where is the token?</strong> It is printed in the MacDock terminal on your Mac, after “Token:”.
+      <div class="qr-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path>
+        </svg>
+        <span>Easier: scan the QR code in the terminal with your phone's Camera app. It opens this page and pairs automatically.</span>
+      </div>
+    </div>
+    <p class="tiny">Local network only. The token stays on this Mac.</p>
+  </main>
+</body>
+</html>
